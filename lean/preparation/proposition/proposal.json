@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive multiple $n$ of $\\ell$, let $\\lVert n\\rVert_{\\ell}$ be the least number of copies of $\\ell$ needed to write $n$ using only addition, multiplication and parentheses.",
+      "id": "complexity-definition",
+      "lean_fragment": "inductive ZhangLComplexityRepresentation (l : ℕ) : ℕ → ℕ → Prop where\n  | leaf : ZhangLComplexityRepresentation l l 1\n  | add {a b i j : ℕ} :\n      ZhangLComplexityRepresentation l a i →\n      ZhangLComplexityRepresentation l b j →\n      ZhangLComplexityRepresentation l (a + b) (i + j)\n  | mul {a b i j : ℕ} :\n      ZhangLComplexityRepresentation l a i →\n      ZhangLComplexityRepresentation l b j →\n      ZhangLComplexityRepresentation l (a * b) (i + j)\n\ndef wishpool_target_prop : Prop :=\n  ∀ l : ℕ, 0 < l → ¬ (2 ∣ l) →\n    let complexity : ℕ → ℕ := fun n =>\n      sInf {k : ℕ | ZhangLComplexityRepresentation l n k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the equality\n$$\n\\lVert (2\\ell)^r\\rVert_{\\ell}=2r\n$$\nhold for every positive odd integer $\\ell$ and every integer $r\\ge 1$?",
+      "id": "doubled-base-powers",
+      "lean_fragment": "  ∀ l : ℕ, 0 < l → ¬ (2 ∣ l) →\n    let complexity : ℕ → ℕ := fun n =>\n      sInf {k : ℕ | ZhangLComplexityRepresentation l n k}\n    (∀ r : ℕ, 1 ≤ r → complexity ((2 * l) ^ r) = 2 * r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every odd integer $\\ell>1$, does the equality\n$$\n\\lVert \\ell^m(2\\ell)^r\\rVert_{\\ell}=m+2r\n$$\nhold for all integers $m\\ge 0$ and $r\\ge 1$?",
+      "id": "products-with-base-powers",
+      "lean_fragment": "      (1 < l → ∀ m r : ℕ, 1 ≤ r →\n        complexity (l ^ m * (2 * l) ^ r) = m + 2 * r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5180749fc49dba98d5ff2cc9f265795b992d480e",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses both proposed exact counts by counting occurrences of the base in addition and multiplication expressions. It includes the base one in the first identity and applies the greater than one bound to the second.",
+      "credit": "Pengcheng Zhang posed both identities in the first part of Question Two. He proved the two power sum formula in Corollary One, which yields counterexamples to both claims at base seven and exponent three.",
+      "motivation": "Ask whether multiplying copies of twice a positive odd base always gives an expression of minimum size, and how the exact count changes on multiplying by further powers of the base.",
+      "statement": "For a positive multiple $n$ of $\\ell$, let $\\lVert n\\rVert_{\\ell}$ be the least number of copies of $\\ell$ needed to write $n$ using only addition, multiplication and parentheses.\n\nDoes the equality\n$$\n\\lVert (2\\ell)^r\\rVert_{\\ell}=2r\n$$\nhold for every positive odd integer $\\ell$ and every integer $r\\ge 1$?\n\nFor every odd integer $\\ell>1$, does the equality\n$$\n\\lVert \\ell^m(2\\ell)^r\\rVert_{\\ell}=m+2r\n$$\nhold for all integers $m\\ge 0$ and $r\\ge 1$?",
+      "title": "Zhang’s question on the complexity of powers of twice an odd base"
+    },
+    "zh": {
+      "contribution": "冻结目标用加法和乘法表达式中的底数副本数陈述两条待检验的等式。第一条包含底数一，第二条要求底数大于一。",
+      "credit": "Pengcheng Zhang 在问题二第一小问提出两条等式。他在同篇论文的推论一证明了两幂之和的复杂度公式。取底数七和指数三，该推论给出两条等式的反例。",
+      "motivation": "考察把正奇数底数的两倍反复相乘时，直接相乘的表示能否总达到最少副本数，并询问再乘以底数的非负整数次幂时的精确复杂度。",
+      "statement": "对 $\\ell$ 的正倍数 $n$，定义 $\\lVert n\\rVert_{\\ell}$ 为仅用加法、乘法和括号表示 $n$ 时所需的 $\\ell$ 的最少个数。\n\n对每个正奇整数 $\\ell$ 和每个整数 $r\\ge 1$，下式是否成立？\n$$\n\\lVert (2\\ell)^r\\rVert_{\\ell}=2r\n$$\n\n对每个大于一的奇整数 $\\ell$，下式是否对所有整数 $m\\ge 0$ 和 $r\\ge 1$ 成立？\n$$\n\\lVert \\ell^m(2\\ell)^r\\rVert_{\\ell}=m+2r\n$$",
+      "title": "奇数底数的两倍之幂的复杂度"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-015742-69D9-ComplexityOfPowersOfTwiceAnOddBase",
+  "review_scope": {
+    "boundary_cases": "Base one is included in the first conjunct. The second includes shift zero whenever the base exceeds one. The doubled-base exponent starts at one for both conjuncts.",
+    "correspondence": {
+      "conclusion": "The first count equals twice the exponent of the doubled base. The second count equals that same number plus the exponent of the separate base power. The target asserts both equalities universally under their stated hypotheses.",
+      "correspondence": "The two English and Chinese statements preserve the same power groupings, complexity subscript and exponent bounds. The first Lean conjunct encodes the unshifted identity, and the second encodes the additional base power under the stronger base bound.",
+      "definitions": "The Lean relation has one leaf with value equal to the base and count one. Its addition and multiplication constructors combine values and sum counts. The complexity is the infimum of attainable natural counts.",
+      "hypotheses": "Both claims use a positive odd base and a positive integer power of twice the base. Only the shifted claim assumes the base exceeds one. Its exponent on the base ranges over nonnegative integers.",
+      "reviewer": "site-review-yOzHrxI2KzApjTdjZcY3AykRHjTZAlw23C7JqLoU0YE",
+      "scope": "The target is the affirmative proposition asked in Question Two, part one. Zhang’s Corollary One on page four entails its negation. The tripled base question and the eventual stability question have separate original prompts.",
+      "source_statement": "Pengcheng Zhang asks whether both identities hold in Question Two, part one, on page ten of the fixed paper. The frozen statement preserves the two questions and the positive multiple definition from page two."
+    },
+    "dependencies": "The target imports Mathlib and gives its own representation and complexity. Corollary One is evidence for the negative answer in the literature. The fixed Trureturing declaration addresses Question Three on eventual growth.",
+    "domains": "The base and exponents are natural numbers subject to the explicit positivity, parity and exponent bounds. The power arguments of the complexity are always positive multiples of the base.",
+    "nonvacuity": "The base seven and exponent three satisfy the common assumptions. Repeated addition represents every positive multiple of a positive base, making every relevant set of natural leaf counts nonempty.",
+    "preparer": "site-publication-5180749fc49dba98d5ff2cc9f265795b992d480e",
+    "reviewer": "site-review-yOzHrxI2KzApjTdjZcY3AykRHjTZAlw23C7JqLoU0YE",
+    "source_sha256": "0958330b6493a1ba609008767d47f738dfeb1e52281b0389f3e4213370826748",
+    "target_digest": "09626610b0f5d07e822c29765f2aa361fc4b09efc8500fda34c1abbace5fa0cc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pengcheng Zhang"
+    ],
+    "locator": "Section Four, Further Questions, page ten, Question Two, part one.",
+    "path": "README.md",
+    "prior_credit": "Pengcheng Zhang posed both identities and proved the formula for the complexity of sums of two powers in Corollary One. Its specialization at base seven and exponent three refutes both identities.",
+    "revision": "5180749fc49dba98d5ff2cc9f265795b992d480e",
+    "sha256": "0958330b6493a1ba609008767d47f738dfeb1e52281b0389f3e4213370826748"
+  },
+  "source_digest": "0958330b6493a1ba609008767d47f738dfeb1e52281b0389f3e4213370826748",
+  "sources": {
+    "README.md": {
+      "sha256": "0958330b6493a1ba609008767d47f738dfeb1e52281b0389f3e4213370826748"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive ZhangLComplexityRepresentation (l : ℕ) : ℕ → ℕ → Prop where\n  | leaf : ZhangLComplexityRepresentation l l 1\n  | add {a b i j : ℕ} :\n      ZhangLComplexityRepresentation l a i →\n      ZhangLComplexityRepresentation l b j →\n      ZhangLComplexityRepresentation l (a + b) (i + j)\n  | mul {a b i j : ℕ} :\n      ZhangLComplexityRepresentation l a i →\n      ZhangLComplexityRepresentation l b j →\n      ZhangLComplexityRepresentation l (a * b) (i + j)\n\ndef wishpool_target_prop : Prop :=\n  ∀ l : ℕ, 0 < l → ¬ (2 ∣ l) →\n    let complexity : ℕ → ℕ := fun n =>\n      sInf {k : ℕ | ZhangLComplexityRepresentation l n k}\n    (∀ r : ℕ, 1 ≤ r → complexity ((2 * l) ^ r) = 2 * r) ∧\n      (1 < l → ∀ m r : ℕ, 1 ≤ r →\n        complexity (l ^ m * (2 * l) ^ r) = m + 2 * r)\n",
+    "state": "preparing",
+    "target_digest": "09626610b0f5d07e822c29765f2aa361fc4b09efc8500fda34c1abbace5fa0cc"
+  },
+  "target_id": "proposition"
+}

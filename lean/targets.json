@@ -24,6 +24,30 @@
           "value": "本题考察把底数的两倍反复相乘所得的表达式是否总能用最少的底数副本表示其值。第二条等式以第一条给出的复杂度为起点，询问每再乘一次底数后所得数的精确复杂度。"
         }
       },
+      "review": {
+        "boundary_cases": "Base one is included in the first conjunct. The second includes shift zero whenever the base exceeds one. The doubled-base exponent starts at one for both conjuncts.",
+        "correspondence": {
+          "conclusion": "The first count equals twice the exponent of the doubled base. The second count equals that same number plus the exponent of the separate base power. The target asserts both equalities universally under their stated hypotheses.",
+          "correspondence": "The two English and Chinese statements preserve the same power groupings, complexity subscript and exponent bounds. The first Lean conjunct encodes the unshifted identity, and the second encodes the additional base power under the stronger base bound.",
+          "definitions": "The Lean relation has one leaf with value equal to the base and count one. Its addition and multiplication constructors combine values and sum counts. The complexity is the infimum of attainable natural counts.",
+          "hypotheses": "Both claims use a positive odd base and a positive integer power of twice the base. Only the shifted claim assumes the base exceeds one. Its exponent on the base ranges over nonnegative integers.",
+          "reviewer": "site-review-yOzHrxI2KzApjTdjZcY3AykRHjTZAlw23C7JqLoU0YE",
+          "scope": "The target is the affirmative proposition asked in Question Two, part one. Zhang’s Corollary One on page four entails its negation. The tripled base question and the eventual stability question have separate original prompts.",
+          "source_statement": "Pengcheng Zhang asks whether both identities hold in Question Two, part one, on page ten of the fixed paper. The frozen statement preserves the two questions and the positive multiple definition from page two."
+        },
+        "dependencies": "The target imports Mathlib and gives its own representation and complexity. Corollary One is evidence for the negative answer in the literature. The fixed Trureturing declaration addresses Question Three on eventual growth.",
+        "domains": "The base and exponents are natural numbers subject to the explicit positivity, parity and exponent bounds. The power arguments of the complexity are always positive multiples of the base.",
+        "evidence": {
+          "audit_sha256": "30fa1da0720e3b1e6bb436fa12a3f06e2606231975fb15e462fab18f27867875",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e1d95f91478828f4bd5fa117c2481ddd4dbd11575ce5954417ad072fed57e558"
+        },
+        "nonvacuity": "The base seven and exponent three satisfy the common assumptions. Repeated addition represents every positive multiple of a positive base, making every relevant set of natural leaf counts nonempty.",
+        "preparer": "site-publication-5180749fc49dba98d5ff2cc9f265795b992d480e",
+        "reviewer": "site-review-yOzHrxI2KzApjTdjZcY3AykRHjTZAlw23C7JqLoU0YE",
+        "source_sha256": "0958330b6493a1ba609008767d47f738dfeb1e52281b0389f3e4213370826748",
+        "target_digest": "09626610b0f5d07e822c29765f2aa361fc4b09efc8500fda34c1abbace5fa0cc"
+      },
       "source": {
         "authors": [
           "Pengcheng Zhang"
@@ -34,7 +58,7 @@
         "revision": "5180749fc49dba98d5ff2cc9f265795b992d480e",
         "sha256": "0958330b6493a1ba609008767d47f738dfeb1e52281b0389f3e4213370826748"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "09626610b0f5d07e822c29765f2aa361fc4b09efc8500fda34c1abbace5fa0cc"
     }
   }

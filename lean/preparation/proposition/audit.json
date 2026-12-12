@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The expression consisting of one leaf is valid and realizes count one for the base itself. A positive base makes each constructed value a positive multiple.",
+      "clause": "complexity-definition",
+      "conclusion": "The infimum of a nonempty set of natural leaf counts equals its least member, giving exactly the minimum from the source definition.",
+      "definitions": "The leaf constructor has value equal to the base and count one. The binary constructors evaluate addition or multiplication and add the two leaf counts.",
+      "dependencies": "This definition uses Mathlib natural arithmetic and infimum together with the three constructors of the frozen representation relation.",
+      "hypotheses": "Page two fixes a positive integer base and takes the value to be a positive multiple of it. Both Lean power arguments have these properties under their outer hypotheses.",
+      "nonvacuity": "A positive multiple is represented by adding the requisite positive number of leaves, so the infimum never uses an empty set on the problem domain.",
+      "quantifiers": "For each allowed base and every relevant value, complexity ranges over all admissible expression trees through their natural leaf counts.",
+      "scope_and_credit": "The definition belongs to Pengcheng Zhang from section one, page two. Its use here is on the positive multiples in Question Two, part one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base one is included and gives the ordinary complexity of powers of two. Exponent one is included and exponent zero is outside the stated range.",
+      "clause": "doubled-base-powers",
+      "conclusion": "The first conjunct sets the complexity of the power of the doubled base equal to twice the exponent, matching the first proposed exact identity.",
+      "definitions": "The doubled base is the sum of two copies of the base. The whole doubled base is raised to the exponent before taking its minimum leaf count.",
+      "dependencies": "The target equality uses the stated complexity definition and natural powers. The separate literature citation is Corollary One on page four.",
+      "hypotheses": "The frozen target requires the base to be positive and to have no divisor two. It imposes the exponent lower bound of one in this conjunct.",
+      "nonvacuity": "Base seven and exponent three satisfy the assumptions. Their power value is a positive multiple of the base and therefore admits an expression.",
+      "quantifiers": "The outer quantifier ranges over every natural base, and the first conjunct then ranges over every natural exponent at least one.",
+      "scope_and_credit": "Pengcheng Zhang proposed this identity in Question Two, part one, on page ten. His Corollary One gives complexity five for fourteen cubed, refuting the proposed value six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero shift recovers the first equality on bases greater than one. Exponent one is allowed, and the base one cannot instantiate this conjunct.",
+      "clause": "products-with-base-powers",
+      "conclusion": "The second conjunct requires the exact count to equal the shift plus twice the exponent of the doubled base, matching the second proposed identity.",
+      "definitions": "The complexity argument multiplies the separate power of the original base by the power of its double, and the same leaf minimum applies to that product.",
+      "dependencies": "The target equality uses natural multiplication and powers with the frozen minimum definition. The sum formula in Corollary One applies at every shift in the cited counterexample.",
+      "hypotheses": "The shared positivity and oddness hypotheses still apply. The second conjunct adds that the base exceeds one and allows any nonnegative shift.",
+      "nonvacuity": "For example, base seven with doubled-base exponent three and any natural shift satisfies all conditions and yields a positive multiple of the base.",
+      "quantifiers": "The second conjunct quantifies over all natural shifts and all natural exponents at least one after imposing its stricter base condition.",
+      "scope_and_credit": "Pengcheng Zhang posed this shifted identity alongside the first one. Corollary One yields the shift plus five at base seven and exponent three, refuting the proposed shift plus six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e1d95f91478828f4bd5fa117c2481ddd4dbd11575ce5954417ad072fed57e558",
+  "repository": "lean4human/L4H-20261212-015742-69D9-ComplexityOfPowersOfTwiceAnOddBase",
+  "reviewer_operation": "site-review-yOzHrxI2KzApjTdjZcY3AykRHjTZAlw23C7JqLoU0YE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen text preserves the positive-multiple definition from page two and both identities in Question Two, part one, on page ten, including parity, positivity, exponent bounds and the extra base bound on the shifted identity. The Lean target freezes the affirmative conjunction so that its negation can express the negative answer. Zhang’s Corollary One on page four supplies that answer through base seven and exponent three.",
+  "source_digest": "0958330b6493a1ba609008767d47f738dfeb1e52281b0389f3e4213370826748",
+  "target_id": "proposition"
+}
